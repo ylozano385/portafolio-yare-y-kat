@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mariana Yareli Moreno Lozano | Portafolio</title>
+
+    <link rel="icon" type="image/png" href="assets/images/icono.png">
+
+    <meta name="description" content="Portafolio profesional de Mariana Yareli Moreno Lozano, Ingeniera en Sistemas Computacionales.">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* ESTILOS GENERALES */
+
+        .profile-page {
+            background: #090810;
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+        }
+
+        /* FONDO ANIMADO */
+
+        .profile-page::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: -1;
+            pointer-events: none;
+
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(168,85,247,.28), transparent 35%),
+                radial-gradient(ellipse at 85% 75%, rgba(217,70,239,.22), transparent 35%),
+                radial-gradient(ellipse at 50% 50%, rgba(99,45,160,.18), transparent 45%),
+                repeating-radial-gradient(
+                    ellipse at 50% 50%,
+                    transparent 0px,
+                    transparent 90px,
+                    rgba(168,85,247,.08) 95px,
+                    rgba(216,180,254,.13) 100px,
+                    transparent 110px
+                );
+
+            filter: blur(35px);
+            animation: ondasPagina 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes ondasPagina {
+            0% {
+                transform: translate(-5%,-5%) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translate(5%,4%) rotate(8deg) scale(1.08);
+            }
+            100% {
+                transform: translate(-4%,6%) rotate(-8deg) scale(1.03);
+            }
+        }
+
+        /* PRESENTACIÓN */
+
+        .profile-hero {
+            min-height: 100vh;
+            padding: 130px 5% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .profile-content {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .profile-label {
+            color: #d8b4fe;
+            font-size: 11px;
+            letter-spacing: 3px;
+            display: inline-block;
+            padding: 12px 19px;
+            border: 1px solid #a855f655;
+            border-radius: 30px;
+            margin-bottom: 35px;
+        }
+
+        .profile-hero h1 {
+            width: 100%;
+            font-size: clamp(25px,4.2vw,58px);
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin: 0 auto 25px;
+            text-align: center;
+            white-space: nowrap;
+            background: linear-gradient(100deg,#fff,#c084fc,#e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px #a855f755);
+        }
+
+        .profile-role {
+            color: #c084fc;
+            font-size: 19px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .profile-description {
+            color: #aaa5bc;
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .profile-btn {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: linear-gradient(100deg,#8b5cf6,#d946ef);
+            transition: .3s;
+        }
+
+        .profile-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px #a855f644;
+        }
+
+        /* SECCIONES */
+
+        .profile-section {
+            padding: 100px 9%;
+            background: transparent;
+            position: relative;
+        }
+
+        .section-heading {
+            margin-bottom: 50px;
+        }
+
+        .section-heading > span {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px,5vw,45px);
+            margin-top: 18px;
+        }
+
+        .section-heading h2 span {
+            color: #c084fc;
+        }
+
+        .section-heading p {
+            color: #aaa5bc;
+            line-height: 1.8;
+            margin-top: 15px;
+            max-width: 650px;
+        }
+
+        /* SOBRE MÍ */
+
+        .about-box {
+            max-width: 900px;
+            padding: 35px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            border-radius: 18px;
+            color: #aaa5bc;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        /* FORMACIÓN */
+
+        .education-card {
+            max-width: 850px;
+            padding: 30px;
+            border-left: 3px solid #a855f7;
+            background: #151120;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 25px;
+        }
+
+        .education-card h3 {
+            color: white;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .education-card p {
+            color: #aaa5bc;
+            line-height: 1.8;
+        }
+
+        .education-date {
+            color: #c084fc !important;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* TECNOLOGÍAS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+            gap: 18px;
+        }
+
+        .skill-card {
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid #a855f633;
+            background: #151120;
+            border-radius: 14px;
+            color: #e9d5ff;
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc;
+            box-shadow: 0 8px 25px #a855f622;
+        }
+
+        .skill-card span {
+            display: block;
+            color: #aaa5bc;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        /* PROYECTOS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            overflow: hidden;
+            border-radius: 17px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #c084fc;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #21152f;
+        }
+
+        .project-info {
+            padding: 27px;
+        }
+
+        .project-info h3 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .project-info p {
+            color: #aaa5bc;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .project-tech span {
+            padding: 7px 11px;
+            background: #a855f620;
+            border: 1px solid #a855f644;
+            border-radius: 20px;
+            color: #d8b4fe;
+            font-size: 10px;
+        }
+
+        /* BOTÓN VER PROYECTO */
+
+        .project-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            border: 1px solid #a855f7;
+            border-radius: 25px;
+            color: #d8b4fe;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .project-link:hover {
+            background: linear-gradient(100deg,#8b5cf6,#d946ef);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        /* HABILIDADES */
+
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 15px;
+        }
+
+        .quality-item {
+            padding: 20px;
+            background: #151120;
+            border-radius: 12px;
+            border: 1px solid #a855f622;
+            color: #d8b4fe;
+        }
+/* CONTACTO */
+.section#contacto {
+    padding: 100px 9% 30px;
+    text-align: left;
+}
+
+#contacto .section-label {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 18px;
+}
+
+#contacto .section-title {
+    text-align: left;
+    margin-bottom: 35px;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 35px auto 80px;
+    padding: 45px;
+    background: #151120;
+    border: 1px solid #a855f633;
+    border-radius: 22px;
+    text-align: left;
+}
+
+.contact-container p {
+    color: #aaa5bc;
+    line-height: 2.4;
+    font-size: 15px;
+}
+
+.contact-container strong {
+    color: #ffffff;
+}
+
+.contact-container a {
+    color: #c084fc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-container a:hover {
+    color: #ffffff;
+}
+
+.footer {
+    border-top: 1px solid #ffffff15;
+    padding: 25px 9%;
+    color: #777187;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+@media(max-width: 750px) {
+    .contact-container {
+        padding: 28px 22px;
+    }
+}
+        /* RESPONSIVE */
+
+        @media(max-width:750px) {
+            .profile-hero {
+                padding: 140px 5% 80px;
+            }
+
+            .profile-hero h1 {
+                white-space: normal;
+                font-size: clamp(30px,7vw,45px);
+                letter-spacing: -1px;
+            }
+
+            .profile-section {
+                padding: 75px 7%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .profile-page::before {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="profile-page">
+
+    <!-- MENÚ -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Y<span>&</span>K.</a>
+
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="yareli.html">Yareli</a>
+            <a href="katherine.html">Katherine</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+        <a href="#contacto" class="nav-contact">Contacto ↗</a>
+    </nav>
+
+    <!-- PRESENTACIÓN -->
+    <section class="profile-hero">
+        <div class="profile-content">
+
+            <span class="profile-label">✦ PORTAFOLIO PROFESIONAL</span>
+
+            <h1>MARIANA YARELI MORENO LOZANO</h1>
+
+            <div class="profile-role">
+                Ingeniera en Sistemas Computacionales
+            </div>
+
+            <p class="profile-description">
+                Profesional en Ingeniería en Sistemas Computacionales,
+                con conocimientos en programación, desarrollo web y
+                administración de bases de datos. Me apasiona la
+                tecnología, el diseño de experiencias digitales y la
+                creación de soluciones que combinan funcionalidad,
+                creatividad e innovación.
+            </p>
+
+            <div class="profile-actions">
+                <a href="#proyectos" class="profile-btn">VER MIS PROYECTOS ↗</a>
+                <a href="#contacto" class="profile-btn">CONTACTAR ↗</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="profile-section" id="sobre-mi">
+        <div class="section-heading">
+            <span>01 / SOBRE MÍ</span>
+            <h2>Un poco sobre <span>mí.</span></h2>
+            <p>Conoce mi formación, intereses y trayectoria dentro del mundo de la tecnología.</p>
+        </div>
+
+        <div class="about-box">
+            Soy Ingeniera en Sistemas Computacionales, con formación
+            en programación, desarrollo de páginas web y manejo de
+            bases de datos. Durante mi preparación académica desarrollé
+            proyectos que me permitieron fortalecer mis conocimientos
+            técnicos y mi capacidad para resolver problemas.
+
+            <br><br>
+
+            Me caracterizo por ser una persona responsable, organizada
+            y comprometida. Disfruto aprender nuevas tecnologías,
+            trabajar en equipo y transformar ideas en proyectos
+            digitales funcionales y creativos.
+        </div>
+    </section>
+
+    <!-- FORMACIÓN ACADÉMICA -->
+    <section class="profile-section" id="formacion">
+        <div class="section-heading">
+            <span>02 / FORMACIÓN ACADÉMICA</span>
+            <h2>Mi camino <span>académico.</span></h2>
+            <p>La preparación que construyó mis bases profesionales.</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Ingeniería en Sistemas Computacionales</h3>
+            <p>Instituto Tecnológico de Irapuato</p>
+            <p class="education-date">Formación universitaria · Egreso simulado: 2027</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Educación Media Superior</h3>
+            <p>CECyTEG · Especialidad en Biotecnología</p>
+            <p class="education-date">2020 – 2023</p>
+            <p>Reconocimiento por excelencia académica.</p>
+        </div>
+    </section>
+
+    <!-- CONOCIMIENTOS TÉCNICOS -->
+    <section class="profile-section" id="habilidades-tecnicas">
+        <div class="section-heading">
+            <span>03 / CONOCIMIENTOS TÉCNICOS</span>
+            <h2>Tecnologías que <span>utilizo.</span></h2>
+            <p>Herramientas y lenguajes que forman parte de mi preparación profesional.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">HTML<span>Desarrollo web</span></div>
+            <div class="skill-card">CSS<span>Diseño web</span></div>
+            <div class="skill-card">JavaScript<span>Interactividad web</span></div>
+            <div class="skill-card">MySQL<span>Bases de datos</span></div>
+            <div class="skill-card">C++<span>Programación básica</span></div>
+            <div class="skill-card">Visual Studio Code<span>Entorno de desarrollo</span></div>
+            <div class="skill-card">Proteus<span>Simulación electrónica</span></div>
+            <div class="skill-card">Git y GitHub<span>Control de versiones</span></div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="profile-section" id="proyectos">
+        <div class="section-heading">
+            <span>04 / PROYECTOS</span>
+            <h2>Mi trabajo y <span>creatividad.</span></h2>
+            <p>
+                Algunos de los proyectos desarrollados durante
+                mi formación en Ingeniería en Sistemas Computacionales.
+            </p>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- PROYECTO OCÉANO -->
+            <article class="project-card">
+                <img
+                    src="assets/images/oceano.png"
+                    alt="Proyecto web temático del océano con modelos 3D"
+                    class="project-image"
+                >
+
+                <div class="project-info">
+                    <h3>Bajo el Océano</h3>
+
+                    <p>
+                        Desarrollo de una página web temática del océano
+                        que integra modelos tridimensionales y contenido
+                        visual interactivo. El proyecto combina diseño,
+                        programación y experiencias digitales.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Modelos 3D</span>
+                    </div>
+
+                    <a href="proyectos/yareli/proyecto-3d.html" class="project-link">
+                        VER PROYECTO ↗
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROYECTO BASES DE DATOS -->
+            <article class="project-card">
+                <img
+                    src="assets/images/bases-datos.png"
+                    alt="Proyecto académico de bases de datos"
+                    class="project-image"
+                >
+
+                <div class="project-info">
+                    <h3>Proyecto de bases de datos</h3>
+
+                    <p>
+                        Creación y administración de tablas en MySQL,
+                        ejecución de operaciones y conexión de una
+                        base de datos con una página web.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>MySQL</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="proyectos/yareli/bases-datos.html" class="project-link">
+                        VER PROYECTO ↗
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- HABILIDADES PERSONALES -->
+    <section class="profile-section" id="habilidades">
+        <div class="section-heading">
+            <span>05 / HABILIDADES</span>
+            <h2>Mis fortalezas <span>profesionales.</span></h2>
+        </div>
+
+        <div class="qualities-grid">
+            <div class="quality-item">✦ Responsabilidad y compromiso</div>
+            <div class="quality-item">✦ Organización</div>
+            <div class="quality-item">✦ Trabajo en equipo</div>
+            <div class="quality-item">✦ Comunicación</div>
+            <div class="quality-item">✦ Resolución de problemas</div>
+            <div class="quality-item">✦ Adaptabilidad</div>
+            <div class="quality-item">✦ Aprendizaje autónomo</div>
+            <div class="quality-item">✦ Creatividad</div>
+        </div>
+    </section>
+
+   <!-- CONTACTO -->
+<section class="section" id="contacto">
+    <span class="section-label">06 / CONTACTO</span>
+
+    <h2 class="section-title">
+        Conectemos <span>profesionalmente.</span>
+    </h2>
+
+    <div class="contact-container">
+        <p>
+            ¿Te interesa conocer más sobre mis proyectos
+            y conocimientos? Puedes encontrarme en:
+            <br><br>
+
+            <strong>Correo electrónico:</strong>
+            <a href="mailto:ylozano385@gmail.com">
+                ylozano385@gmail.com
+            </a>
+            <br>
+
+            <strong>Teléfono:</strong>
+            <a href="tel:4621299406">
+                462 129 9406
+            </a>
+            <br>
+
+            <strong>Ubicación:</strong>
+            Irapuato, Guanajuato, México.
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    MARIANA YARELI MORENO LOZANO
+    · PORTAFOLIO PROFESIONAL 2026
+</footer>
+</body>
+</html>

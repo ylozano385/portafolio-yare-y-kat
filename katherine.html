@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katherine Ximena Cervantes Ramírez | Portafolio</title>
+
+    <meta name="description" content="Portafolio profesional de Katherine Ximena Cervantes Ramírez, estudiante de Ingeniería en Sistemas Computacionales.">
+
+    <link rel="icon" type="image/png" href="assets/images/icono.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090810;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* FONDO ANIMADO */
+
+        .profile-page {
+            position: relative;
+            min-height: 100vh;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .profile-page::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, #8b5cf655, transparent 35%),
+                radial-gradient(circle at 80% 70%, #d946ef33, transparent 35%);
+            filter: blur(50px);
+            animation: ondasPagina 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes ondasPagina {
+            from {
+                transform: translate(-3%, -3%);
+            }
+            to {
+                transform: translate(4%, 5%);
+            }
+        }
+
+        /* MENÚ */
+
+        .navbar {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #c084fc;
+        }
+
+        .navbar ul {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar ul a {
+            color: #c9c4d5;
+            text-decoration: none;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .navbar ul a:hover {
+            color: #c084fc;
+        }
+
+        /* INICIO */
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 90px 8%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-label {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 72px);
+            margin: 25px 0;
+            background: linear-gradient(100deg, white, #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            color: #d8b4fe;
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #aaa5bc;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 28px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(100deg, #8b5cf6, #d946ef);
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px #a855f644;
+        }
+
+        /* SECCIONES */
+
+        .section {
+            padding: 80px 8%;
+        }
+
+        .section-label {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin: 17px 0 35px;
+        }
+
+        .section-title span {
+            color: #c084fc;
+        }
+
+        /* SOBRE MÍ */
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            color: #aaa5bc;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .about-card {
+            padding: 30px;
+            border-radius: 18px;
+            background: #151120;
+            border: 1px solid #a855f633;
+        }
+
+        .about-card h3 {
+            color: #d8b4fe;
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* FORMACIÓN */
+
+        .education-card {
+            padding: 30px;
+            max-width: 850px;
+            border-radius: 18px;
+            background: #151120;
+            border: 1px solid #a855f633;
+        }
+
+        .education-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .education-card .degree {
+            color: #c084fc;
+            margin-bottom: 15px;
+        }
+
+        .education-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* CONOCIMIENTOS */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            padding: 25px;
+            border-radius: 16px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            transition: .3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc88;
+        }
+
+        .skill-card h3 {
+            color: #d8b4fe;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* PROYECTOS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            overflow: hidden;
+            border-radius: 18px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #c084fc88;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            background: #20182e;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 17px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tech span {
+            padding: 7px 12px;
+            background: #a855f620;
+            border: 1px solid #a855f644;
+            border-radius: 20px;
+            color: #d8b4fe;
+            font-size: 10px;
+        }
+.project-link {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 25px;
+    color: #c084fc;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    background: transparent;
+    border: 1px solid #a855f6;
+    transition: .3s;
+}
+
+.project-link:hover {
+    color: white;
+    border-color: #d946ef;
+    box-shadow: 0 0 15px #a855f644;
+}
+        /* EXPERIENCIA */
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .experience-card {
+            padding: 28px;
+            border-radius: 16px;
+            background: #151120;
+            border: 1px solid #a855f633;
+        }
+
+        .experience-card h3 {
+            color: #d8b4fe;
+            margin-bottom: 10px;
+        }
+
+        .experience-card .place {
+            color: #c084fc;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .experience-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* CERTIFICACIÓN */
+
+        .certificate-card {
+            max-width: 850px;
+            padding: 30px;
+            border-radius: 18px;
+            background: #151120;
+            border: 1px solid #a855f633;
+        }
+
+        .certificate-card h3 {
+            color: #d8b4fe;
+            margin-bottom: 12px;
+        }
+
+        .certificate-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .certificate-card .grade {
+            display: inline-block;
+            margin-top: 15px;
+            color: #c084fc;
+            font-size: 13px;
+        }
+
+        /* HABILIDADES */
+
+        .personal-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .personal-skills span {
+            padding: 12px 18px;
+            border-radius: 25px;
+            background: #a855f620;
+            border: 1px solid #a855f644;
+            color: #d8b4fe;
+            font-size: 12px;
+        }
+
+        /* CONTACTO */
+
+        .contact-container {
+            max-width: 850px;
+            padding: 35px;
+            border-radius: 18px;
+            background: #151120;
+            border: 1px solid #a855f633;
+        }
+
+        .contact-container p {
+            color: #aaa5bc;
+            font-size: 14px;
+            line-height: 2.2;
+        }
+
+        .contact-container a {
+            color: #d8b4fe;
+            text-decoration: none;
+        }
+
+        .contact-container a:hover {
+            color: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 30px 8%;
+            text-align: center;
+            border-top: 1px solid #ffffff15;
+            color: #777187;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 70px 6%;
+            }
+
+            .section {
+                padding: 60px 6%;
+            }
+
+            .projects-grid,
+            .experience-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .project-image {
+                height: 230px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .profile-page::before {
+                animation: none;
+            }
+
+            .project-card,
+            .skill-card {
+                transition: none;
+            }
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+.navbar {
+    background: rgba(9, 8, 16, 0.92) !important;
+    backdrop-filter: blur(12px);
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <!-- MENÚ -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            Y<span>&</span>K.
+        </a>
+
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="yareli.html">Yareli</a></li>
+            <li><a href="katherine.html">Katherine</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- PRESENTACIÓN -->
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                PORTAFOLIO PROFESIONAL
+            </span>
+
+            <h1>KATHERINE XIMENA CERVANTES RAMÍREZ</h1>
+
+            <h2>Estudiante de Ingeniería en Sistemas Computacionales</h2>
+
+            <p>
+                Interesada en el desarrollo de software, la tecnología
+                y la creación de soluciones digitales. Cuento con
+                conocimientos en programación, desarrollo web,
+                bases de datos, hardware y redes.
+            </p>
+
+            <a href="#proyectos" class="hero-button">
+                EXPLORAR MIS PROYECTOS ↗
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi">
+
+        <span class="section-label">01 / SOBRE MÍ</span>
+
+        <h2 class="section-title">
+            Un poco sobre <span>mí.</span>
+        </h2>
+
+        <div class="about-container">
+
+            <div class="about-text">
+
+                Soy estudiante de Ingeniería en Sistemas Computacionales
+                en el Instituto Tecnológico Superior de Irapuato (ITESI).
+
+                <br><br>
+
+                Durante mi formación académica he desarrollado
+                proyectos relacionados con programación, aplicaciones
+                de escritorio y videojuegos, además de prácticas
+                con hardware y redes.
+
+                <br><br>
+
+                Me interesa seguir fortaleciendo mis habilidades
+                tecnológicas, aprender nuevas herramientas y
+                participar en proyectos que permitan desarrollar
+                soluciones prácticas e innovadoras.
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>Perfil profesional</h3>
+
+                <p>
+                    <strong>Ubicación:</strong> Irapuato, Guanajuato.
+                    <br><br>
+
+                    <strong>Institución:</strong> ITESI.
+                    <br><br>
+
+                    <strong>Área:</strong> Ingeniería en Sistemas Computacionales.
+                    <br><br>
+
+                    <strong>Intereses:</strong> Programación, desarrollo web,
+                    inteligencia artificial y tecnología.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FORMACIÓN -->
+    <section class="section" id="formacion">
+
+        <span class="section-label">02 / FORMACIÓN ACADÉMICA</span>
+
+        <h2 class="section-title">
+            Mi preparación <span>académica.</span>
+        </h2>
+
+        <div class="education-card">
+
+            <h3>Instituto Tecnológico Superior de Irapuato</h3>
+
+            <p class="degree">
+                Ingeniería en Sistemas Computacionales
+            </p>
+
+            <p>
+                Irapuato, Guanajuato · En curso.
+                <br><br>
+
+                • Materias cursadas al corriente, sin rezago académico.
+                <br>
+
+                • Prácticas de redes mediante acceso remoto con SSH.
+                <br>
+
+                • Transferencia de archivos mediante SFTP.
+                <br>
+
+                • Configuración de servidor web.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONOCIMIENTOS -->
+    <section class="section" id="conocimientos">
+
+        <span class="section-label">03 / CONOCIMIENTOS TÉCNICOS</span>
+
+        <h2 class="section-title">
+            Tecnologías que <span>conozco.</span>
+        </h2>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>Lenguajes de programación</h3>
+                <p>
+                    Python, JavaScript y SQL.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Desarrollo web</h3>
+                <p>
+                    HTML5, CSS3 y diseño responsivo.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Bases de datos</h3>
+                <p>
+                    Modelado relacional y Power BI.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Hardware y redes</h3>
+                <p>
+                    Raspberry Pi, microcontroladores,
+                    SSH, SFTP y servidores web.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Herramientas de desarrollo</h3>
+                <p>
+                    Git, GitHub, Visual Studio Code y Thonny.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Desarrollo de software</h3>
+                <p>
+                    Aplicaciones de escritorio,
+                    videojuegos y proyectos interactivos.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+
+        <span class="section-label">04 / PROYECTOS</span>
+
+        <h2 class="section-title">
+            Algunos de mis <span>trabajos.</span>
+        </h2>
+
+        <div class="projects-grid">
+
+            <!-- PROYECTO 1: COMANDAS -->
+            <article class="project-card">
+
+                <img
+                    src="assets/images/comandas.jpeg"
+                    alt="Sistema de comandas para restaurante"
+                    class="project-image"
+                >
+
+                <div class="project-content">
+
+                    <h3>Sistema de comandas para restaurante</h3>
+
+                    <p>
+                        Aplicación de escritorio que permite tomar
+                        pedidos por cliente y mesa, calcular el total
+                        en tiempo real y registrar, buscar y administrar
+                        comandas.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Tkinter</span>
+                    </div>
+
+                    <a href="proyectos/katherine/comandas.html" class="project-link">
+                        VER PROYECTO ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+<!-- PROYECTO 2: IMPRESIONISMO -->
+<article class="project-card">
+
+    <img
+        src="assets/images/impresionismo.png"
+        alt="Página web educativa sobre el Impresionismo"
+        class="project-image"
+    >
+
+    <div class="project-content">
+
+        <h3>Impresionismo: Arte, Luz y Color</h3>
+
+        <p>
+            Desarrollo de un sitio web educativo e interactivo
+            dedicado al movimiento artístico del Impresionismo.
+            Presenta sus orígenes, características principales,
+            artistas destacados, obras representativas y evolución
+            histórica mediante una experiencia visual.
+        </p>
+
+        <div class="project-tech">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+        </div>
+
+     <a href="proyectos/katherine/impresionismo.html" class="project-link">
+    VER PROYECTO ↗
+</a>
+
+    </div>
+
+</article>
+
+    </section>
+
+
+    <!-- EXPERIENCIA -->
+    <section class="section" id="experiencia">
+
+        <span class="section-label">05 / EXPERIENCIA</span>
+
+        <h2 class="section-title">
+            Experiencia <span>laboral.</span>
+        </h2>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+
+                <h3>Ventas y atención al cliente</h3>
+
+                <p class="place">
+                    Tienda de artículos para bebé · Irapuato, Guanajuato
+                </p>
+
+                <p>
+                    Atención a clientes, identificación de sus
+                    necesidades y ofrecimiento de alternativas
+                    de productos para concretar ventas.
+                </p>
+
+            </div>
+
+            <div class="experience-card">
+
+                <h3>Registro y despacho de pedidos</h3>
+
+                <p class="place">
+                    Central de abastos · Irapuato, Guanajuato
+                </p>
+
+                <p>
+                    Registro y despacho de pedidos de clientes
+                    con rapidez y precisión en un entorno
+                    de alta demanda.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CERTIFICACIÓN -->
+    <section class="section" id="certificaciones">
+
+        <span class="section-label">06 / CERTIFICACIONES</span>
+
+        <h2 class="section-title">
+            Formación <span>complementaria.</span>
+        </h2>
+
+        <div class="certificate-card">
+
+            <h3>Programador de microcontroladores</h3>
+
+            <p>
+                Capacítate para el empleo · Fundación Carlos Slim.
+                <br><br>
+
+                Noviembre de 2026.
+                <br>
+
+                Duración: 82 horas.
+            </p>
+
+            <span class="grade">
+                Calificación: 9.57
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- HABILIDADES -->
+    <section class="section" id="habilidades">
+
+        <span class="section-label">07 / HABILIDADES</span>
+
+        <h2 class="section-title">
+            Habilidades <span>personales.</span>
+        </h2>
+
+        <div class="personal-skills">
+
+            <span>Liderazgo</span>
+            <span>Comunicación</span>
+            <span>Atención al cliente</span>
+            <span>Resolución de problemas</span>
+            <span>Creatividad</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+    <section class="section" id="contacto">
+
+        <span class="section-label">08 / CONTACTO</span>
+
+        <h2 class="section-title">
+            Conectemos <span>profesionalmente.</span>
+        </h2>
+
+        <div class="contact-container">
+
+            <p>
+                ¿Te interesa conocer más sobre mis proyectos
+                y conocimientos? Puedes encontrarme en:
+                <br><br>
+
+                <strong>Correo electrónico:</strong>
+                <a href="mailto:katherineximenacr@gmail.com">
+                    katherineximenacr@gmail.com
+                </a>
+
+                <br>
+
+                <strong>GitHub:</strong>
+                <a href="https://github.com/katherineximenacervantesramire-dotcom"
+                   target="_blank" rel="noopener noreferrer">
+                    Ver perfil de GitHub ↗
+                </a>
+
+                <br>
+
+                <strong>Portafolio:</strong>
+                <a href="https://katherineximenacervantesramire-dotcom.github.io/portafolio"
+                   target="_blank" rel="noopener noreferrer">
+                    Visitar portafolio ↗
+                </a>
+
+                <br>
+
+                <strong>Ubicación:</strong>
+                Irapuato, Guanajuato, México.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        KATHERINE XIMENA CERVANTES RAMÍREZ
+        · PORTAFOLIO PROFESIONAL 2026
+
+    </footer>
+
+</div>
+
+</body>
+</html>

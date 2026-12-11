@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bajo el Océano | Mariana Yareli Moreno Lozano</title>
+
+    <!-- ICONO -->
+    <link rel="icon" type="image/png" href="../../assets/images/icono.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090810;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .project-page {
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .project-page::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, #8b5cf655, transparent 35%),
+                radial-gradient(circle at 80% 70%, #d946ef33, transparent 35%);
+            filter: blur(50px);
+            animation: fondo 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes fondo {
+            from {
+                transform: translate(-3%, -3%);
+            }
+            to {
+                transform: translate(4%, 5%);
+            }
+        }
+
+        /* MENÚ */
+
+        .project-nav {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .project-logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .project-logo span {
+            color: #c084fc;
+        }
+
+        .back-link {
+            color: #d8b4fe;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        /* PRESENTACIÓN */
+
+        .project-hero {
+            padding: 100px 8% 70px;
+            text-align: center;
+        }
+
+        .project-label {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .project-hero h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            margin: 25px 0;
+            background: linear-gradient(100deg, white, #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-hero p {
+            max-width: 720px;
+            margin: auto;
+            color: #aaa5bc;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .main-image {
+            max-width: 1100px;
+            margin: 30px auto 0;
+            padding: 12px;
+            background: #151120;
+            border: 1px solid #a855f655;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px #00000055;
+        }
+
+        .main-image img {
+            display: block;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* SECCIONES */
+
+        .project-section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-top: 15px;
+        }
+
+        .section-title h2 span {
+            color: #c084fc;
+            font-size: inherit;
+            letter-spacing: normal;
+        }
+
+        /* GALERÍA */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid #a855f633;
+            background: #151120;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: .4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-caption {
+            padding: 17px;
+            color: #d8b4fe;
+            font-size: 13px;
+        }
+
+        /* DESCRIPCIÓN */
+
+        .description-box {
+            max-width: 900px;
+            padding: 35px;
+            border-radius: 18px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            color: #aaa5bc;
+            line-height: 2;
+        }
+
+        /* CONTENIDO */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            border-radius: 16px;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc88;
+        }
+
+        .feature-number {
+            color: #c084fc;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .feature-card h3 {
+            margin: 17px 0 12px;
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* OBJETIVO */
+
+        .objective-box {
+            max-width: 900px;
+            padding: 35px;
+            border-radius: 18px;
+            background: #151120;
+            border-left: 3px solid #c084fc;
+            color: #aaa5bc;
+            line-height: 2;
+        }
+
+        /* TECNOLOGÍAS */
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .tech-list span {
+            padding: 12px 18px;
+            border-radius: 25px;
+            color: #d8b4fe;
+            background: #a855f620;
+            border: 1px solid #a855f644;
+            font-size: 12px;
+        }
+
+        /* FINAL */
+
+        .project-end {
+            padding: 60px 8% 35px;
+            text-align: center;
+        }
+
+        .project-end h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .project-end h2 span {
+            color: #c084fc;
+        }
+
+        .project-end p {
+            color: #aaa5bc;
+            line-height: 1.8;
+        }
+
+        .return-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(100deg, #8b5cf6, #d946ef);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .return-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px #a855f644;
+        }
+
+        .project-footer {
+            margin-top: 70px;
+            padding: 25px 0;
+            border-top: 1px solid #ffffff15;
+            color: #777187;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .project-nav {
+                padding: 20px 6%;
+            }
+
+            .project-hero {
+                padding: 75px 6% 40px;
+            }
+
+            .main-image img {
+                height: 260px;
+            }
+
+            .project-section {
+                padding: 55px 6%;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .project-page::before {
+                animation: none;
+            }
+
+            .gallery-item img,
+            .feature-card {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="project-page">
+
+    <!-- MENÚ -->
+    <nav class="project-nav">
+
+        <a href="../../index.html" class="project-logo">
+            Y<span>&</span>K.
+        </a>
+
+        <a href="../../yareli.html#proyectos" class="back-link">
+            ← Volver a mis proyectos
+        </a>
+
+    </nav>
+
+
+    <!-- PRESENTACIÓN -->
+    <header class="project-hero">
+
+        <span class="project-label">
+            PROYECTO DESTACADO · 01
+        </span>
+
+        <h1>BAJO EL OCÉANO</h1>
+
+        <p>
+            Una experiencia web educativa e interactiva dedicada
+            al mundo marino, sus especies, características y
+            ecosistemas, utilizando recursos visuales y modelos 3D
+            para acercar a los visitantes a la vida submarina.
+        </p>
+
+        <div class="main-image">
+
+            <img
+                src="../../assets/images/oceano.png"
+                alt="Presentación del proyecto Bajo el Océano"
+            >
+
+        </div>
+
+    </header>
+
+
+    <!-- GALERÍA -->
+    <section class="project-section">
+
+        <div class="section-title">
+            <span>01 / GALERÍA</span>
+            <h2>Explora el <span>proyecto.</span></h2>
+        </div>
+
+        <div class="gallery">
+
+            <div class="gallery-item">
+
+                <img
+                    src="../../assets/images/oceano-1.png"
+                    alt="Página principal de Bajo el Océano"
+                >
+
+                <div class="gallery-caption">
+                    Presentación del sitio web.
+                </div>
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="../../assets/images/oceano-3.png"
+                    alt="Información de especies marinas"
+                >
+
+                <div class="gallery-caption">
+                    Información y características de especies marinas.
+                </div>
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="../../assets/images/oceano-2.png"
+                    alt="Modelos tridimensionales del proyecto"
+                >
+
+                <div class="gallery-caption">
+                    Representaciones tridimensionales del mundo marino.
+                </div>
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="../../assets/images/oceano-4.png"
+                    alt="Contenido educativo sobre el océano"
+                >
+
+                <div class="gallery-caption">
+                    Contenido educativo sobre los ecosistemas marinos.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESCRIPCIÓN -->
+    <section class="project-section">
+
+        <div class="section-title">
+            <span>02 / DESCRIPCIÓN</span>
+            <h2>Sobre este <span>proyecto.</span></h2>
+        </div>
+
+        <div class="description-box">
+
+            Bajo el Océano es un proyecto web interactivo que presenta
+            información sobre diferentes especies marinas, sus
+            características y los ecosistemas en los que habitan.
+
+            <br><br>
+
+            Su objetivo es informar y crear conciencia sobre la
+            importancia de cuidar nuestros océanos, proteger la
+            biodiversidad marina y reducir la contaminación.
+            Todo esto mediante recursos visuales, modelos 3D y
+            contenido educativo que hacen la experiencia más atractiva.
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTENIDO -->
+    <section class="project-section">
+
+        <div class="section-title">
+            <span>03 / CONTENIDO</span>
+            <h2>Un recorrido por el <span>mundo marino.</span></h2>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>Especies marinas</h3>
+                <p>
+                    Presentación de diferentes organismos que habitan
+                    en los océanos y sus principales características.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Características</h3>
+                <p>
+                    Información sobre las particularidades,
+                    adaptaciones y formas de vida de las especies.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Ecosistemas marinos</h3>
+                <p>
+                    Contenido relacionado con los ambientes naturales
+                    donde se desarrolla la vida submarina.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">04</span>
+                <h3>Modelos 3D</h3>
+                <p>
+                    Recursos tridimensionales que permiten
+                    representar visualmente elementos del mundo marino.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">05</span>
+                <h3>Contenido educativo</h3>
+                <p>
+                    Información organizada para facilitar el
+                    aprendizaje y el conocimiento del océano.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">06</span>
+                <h3>Conciencia ambiental</h3>
+                <p>
+                    Promueve la importancia de proteger los mares
+                    y conservar la biodiversidad marina.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCIA 3D -->
+    <section class="project-section">
+
+        <div class="section-title">
+            <span>04 / EXPERIENCIA VISUAL</span>
+            <h2>El mundo marino en <span>3D.</span></h2>
+        </div>
+
+        <div class="description-box">
+
+            Uno de los elementos destacados de Bajo el Océano es
+            la incorporación de modelos tridimensionales que
+            complementan la información presentada en el sitio.
+
+            <br><br>
+
+            Estos recursos visuales ayudan a representar diferentes
+            elementos del entorno marino y hacen que la exploración
+            del contenido sea más atractiva e interesante para
+            los visitantes.
+
+        </div>
+
+    </section>
+
+
+    <!-- OBJETIVO -->
+    <section class="project-section">
+
+        <div class="section-title">
+            <span>05 / PROPÓSITO</span>
+            <h2>Objetivo del <span>proyecto.</span></h2>
+        </div>
+
+        <div class="objective-box">
+
+            El propósito de Bajo el Océano es acercar a las personas
+            al conocimiento de la biodiversidad marina mediante
+            una plataforma web educativa y visualmente atractiva.
+
+            <br><br>
+
+            Además, busca fomentar el interés por la conservación
+            de los ecosistemas acuáticos y generar conciencia sobre
+            los problemas ambientales que afectan a nuestros océanos.
+
+        </div>
+
+    </section>
+
+
+    <!-- TECNOLOGÍAS -->
+    <section class="project-section">
+
+        <div class="section-title">
+            <span>06 / DESARROLLO</span>
+            <h2>Tecnologías y <span>herramientas.</span></h2>
+        </div>
+
+        <div class="description-box">
+
+            Para el desarrollo del proyecto se utilizaron
+            herramientas de desarrollo web y recursos
+            tridimensionales para crear una experiencia
+            educativa e interactiva.
+
+            <div class="tech-list">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Modelos 3D</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+    <section class="project-end">
+
+        <h2>Descubre y protege <span>nuestros océanos.</span></h2>
+
+        <p>
+            El conocimiento del mundo marino es el primer paso
+            para valorar y proteger su biodiversidad.
+        </p>
+
+        <a href="../../yareli.html#proyectos" class="return-button">
+            VOLVER A MIS PROYECTOS ↗
+        </a>
+
+        <footer class="project-footer">
+            MARIANA YARELI MORENO LOZANO · PORTAFOLIO 2026
+        </footer>
+
+    </section>
+
+</div>
+
+</body>
+</html>

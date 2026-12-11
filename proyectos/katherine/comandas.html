@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de comandas | Katherine Cervantes</title>
+    <link rel="icon" type="image/png" href="../../assets/images/icono.png">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body { background:#090810; color:white; font-family:Arial,sans-serif; }
+        .page { min-height:100vh; position:relative; isolation:isolate; overflow:hidden; }
+        .page::before {
+            content:""; position:fixed; inset:-50%; z-index:-1; pointer-events:none;
+            background:radial-gradient(circle at 20% 20%,#8b5cf655,transparent 35%),
+                       radial-gradient(circle at 80% 70%,#d946ef33,transparent 35%);
+            filter:blur(50px); animation:ondas 18s ease-in-out infinite alternate;
+        }
+        @keyframes ondas { from {transform:translate(-3%,-3%)} to {transform:translate(4%,5%)} }
+        nav { padding:25px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ffffff12; }
+        .logo { color:white; text-decoration:none; font-size:25px; font-weight:bold; }
+        .logo span, .section-title span, .hero h1 { color:#c084fc; }
+        .back { color:#d8b4fe; text-decoration:none; font-size:13px; }
+        .hero { padding:90px 8% 65px; text-align:center; }
+        .label { color:#c084fc; font-size:11px; letter-spacing:4px; }
+        .hero h1 { font-size:clamp(36px,7vw,70px); margin:24px 0; background:linear-gradient(100deg,#fff,#c084fc,#e879f9); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .hero p { max-width:750px; margin:auto; color:#aaa5bc; line-height:1.9; }
+        .main-image { max-width:1050px; margin:35px auto 0; padding:10px; background:#151120; border:1px solid #a855f655; border-radius:18px; }
+        .main-image img { width:100%; height:440px; object-fit:cover; display:block; border-radius:12px; }
+        section { padding:65px 8%; }
+        .section-label { color:#c084fc; font-size:11px; letter-spacing:3px; }
+        h2 { font-size:34px; margin:15px 0 30px; }
+        h2 span { color:#c084fc; }
+        .description, .objective { max-width:950px; padding:32px; background:#151120; border:1px solid #a855f633; border-radius:17px; color:#aaa5bc; line-height:2; }
+        .objective { border-left:3px solid #c084fc; }
+        .gallery, .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+        .gallery figure, .card { overflow:hidden; background:#151120; border:1px solid #a855f633; border-radius:16px; }
+        .gallery img { width:100%; height:270px; object-fit:cover; display:block; }
+        figcaption { padding:15px; color:#d8b4fe; font-size:13px; }
+        .card { padding:25px; transition:.3s; }
+        .card:hover { transform:translateY(-5px); border-color:#c084fc88; }
+        .card small { color:#c084fc; letter-spacing:2px; }
+        .card h3 { margin:14px 0 10px; }
+        .card p { color:#aaa5bc; font-size:13px; line-height:1.8; }
+        .tech { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+        .tech span { padding:10px 16px; color:#d8b4fe; background:#a855f620; border:1px solid #a855f644; border-radius:25px; font-size:12px; }
+        .end { text-align:center; padding:60px 8% 30px; }
+        .end p { color:#aaa5bc; line-height:1.8; }
+        .button { display:inline-block; margin-top:25px; padding:15px 25px; border-radius:30px; text-decoration:none; color:white; background:linear-gradient(100deg,#8b5cf6,#d946ef); font-size:12px; letter-spacing:1px; }
+        footer { margin-top:60px; padding:25px 0; border-top:1px solid #ffffff15; color:#777187; font-size:10px; letter-spacing:1px; }
+        @media(max-width:700px) {
+            nav { padding:20px 6%; }
+            .hero { padding:65px 6% 40px; }
+            section { padding:50px 6%; }
+            .main-image img { height:250px; }
+            .gallery,.grid { grid-template-columns:1fr; }
+            .gallery img { height:230px; }
+            h2 { font-size:28px; }
+        }
+        @media(prefers-reduced-motion:reduce) { .page::before { animation:none; } }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <nav>
+        <a href="../../index.html" class="logo">Y<span>&</span>K.</a>
+        <a href="../../katherine.html#proyectos" class="back">← Volver a mis proyectos</a>
+    </nav>
+
+    <header class="hero">
+        <span class="label">PROYECTO DESTACADO · 01</span>
+        <h1>SISTEMA DE COMANDAS</h1>
+        <p>
+            Aplicación de escritorio desarrollada para organizar
+            pedidos de restaurante, administrar comandas por cliente
+            y mesa y calcular los totales de manera inmediata.
+        </p>
+        <div class="main-image">
+            <img src="../../assets/images/comandas.jpeg" alt="Sistema de comandas para restaurante">
+        </div>
+    </header>
+
+    <section>
+        <span class="section-label">01 / GALERÍA</span>
+        <h2>Conoce la <span>aplicación.</span></h2>
+        <div class="gallery">
+            <figure>
+                <img src="../../assets/images/comandas.jpeg" alt="Pantalla principal de comandas">
+                <figcaption>Interfaz principal de la aplicación.</figcaption>
+            </figure>
+            <figure>
+                <img src="../../assets/images/comandas-2.jpeg" alt="Registro de pedidos">
+                <figcaption>Registro de pedidos por cliente y mesa.</figcaption>
+            </figure>
+            <figure>
+                <img src="../../assets/images/comandas-3.jpeg" alt="Administración de comandas">
+                <figcaption>Administración y consulta de comandas.</figcaption>
+            </figure>
+            <figure>
+                <img src="../../assets/images/comandas-4.jpeg" alt="Cálculo de totales">
+                <figcaption>Cálculo del total de los pedidos.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section>
+        <span class="section-label">02 / DESCRIPCIÓN</span>
+        <h2>Sobre este <span>proyecto.</span></h2>
+        <div class="description">
+            El Sistema de comandas para restaurante es una aplicación
+            de escritorio desarrollada para facilitar el registro y
+            administración de pedidos. Permite organizar las comandas
+            de acuerdo con el cliente y la mesa correspondiente.
+
+            <br><br>
+
+            La aplicación permite calcular el total de los pedidos
+            en tiempo real, además de registrar, buscar y administrar
+            las comandas desde una misma interfaz.
+        </div>
+    </section>
+
+    <section>
+        <span class="section-label">03 / FUNCIONALIDADES</span>
+        <h2>¿Qué permite <span>hacer?</span></h2>
+        <div class="grid">
+            <article class="card">
+                <small>01</small>
+                <h3>Registro de pedidos</h3>
+                <p>Permite capturar las comandas correspondientes a cada cliente y mesa.</p>
+            </article>
+            <article class="card">
+                <small>02</small>
+                <h3>Cálculo de totales</h3>
+                <p>Calcula el importe de los pedidos en tiempo real.</p>
+            </article>
+            <article class="card">
+                <small>03</small>
+                <h3>Búsqueda de comandas</h3>
+                <p>Facilita localizar los registros de pedidos existentes.</p>
+            </article>
+            <article class="card">
+                <small>04</small>
+                <h3>Administración</h3>
+                <p>Permite gestionar las comandas registradas desde la aplicación.</p>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <span class="section-label">04 / PROPÓSITO</span>
+        <h2>Objetivo del <span>sistema.</span></h2>
+        <div class="objective">
+            El objetivo del proyecto es facilitar la organización de
+            pedidos en un restaurante mediante una herramienta que
+            centralice el registro, la búsqueda y la administración
+            de comandas, haciendo más práctico el control de los
+            pedidos por cliente y mesa.
+        </div>
+    </section>
+
+    <section>
+        <span class="section-label">05 / DESARROLLO</span>
+        <h2>Tecnologías y <span>herramientas.</span></h2>
+        <div class="description">
+            La aplicación fue desarrollada utilizando Python para
+            la programación de la lógica del sistema y Tkinter
+            para construir su interfaz gráfica.
+            <div class="tech">
+                <span>Python</span>
+                <span>Tkinter</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="end">
+        <h2>Gracias por conocer <span>mi trabajo.</span></h2>
+        <p>Explora los demás proyectos de mi formación profesional.</p>
+        <a href="../../katherine.html#proyectos" class="button">VOLVER A MIS PROYECTOS ↗</a>
+        <footer>KATHERINE XIMENA CERVANTES RAMÍREZ · PORTAFOLIO 2026</footer>
+    </div>
+
+</div>
+</body>
+</html>

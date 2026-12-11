@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Impresionismo | Katherine Ximena Cervantes</title>
+
+    <link rel="icon" type="image/png" href="../../assets/images/icono.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090810;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            position: relative;
+            min-height: 100vh;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .page::before {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, #8b5cf655, transparent 35%),
+                radial-gradient(circle at 80% 70%, #d946ef33, transparent 35%);
+            filter: blur(50px);
+            animation: fondo 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes fondo {
+            from { transform: translate(-3%, -3%); }
+            to { transform: translate(4%, 5%); }
+        }
+
+        /* MENÚ */
+
+        .navbar {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff12;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #c084fc;
+        }
+
+        .back-link {
+            color: #c084fc;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        /* PRESENTACIÓN */
+
+        .hero {
+            padding: 90px 8% 70px;
+            text-align: center;
+        }
+
+        .label {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 {
+            max-width: 900px;
+            margin: 25px auto;
+            font-size: clamp(38px, 6vw, 65px);
+            background: linear-gradient(100deg, white, #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #aaa5bc;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            max-width: 950px;
+            height: 430px;
+            object-fit: cover;
+            margin: 45px auto 0;
+            border-radius: 18px;
+            border: 1px solid #a855f644;
+            background: #151120;
+        }
+
+        /* SECCIONES */
+
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-label {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin: 17px 0 30px;
+        }
+
+        .section-title span {
+            color: #c084fc;
+        }
+
+        .description-box {
+            max-width: 950px;
+            color: #aaa5bc;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* INFORMACIÓN */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            padding: 28px;
+            background: #151120;
+            border: 1px solid #a855f633;
+            border-radius: 16px;
+            transition: .3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc88;
+        }
+
+        .info-card h3 {
+            color: #d8b4fe;
+            margin-bottom: 14px;
+            font-size: 17px;
+        }
+
+        .info-card p {
+            color: #aaa5bc;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* GALERÍA */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .gallery figure {
+            overflow: hidden;
+            border-radius: 15px;
+            background: #151120;
+            border: 1px solid #a855f633;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            display: block;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .gallery figure:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery figcaption {
+            padding: 15px;
+            color: #c084fc;
+            font-size: 12px;
+        }
+
+        /* TECNOLOGÍAS */
+
+        .technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .technologies span {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid #a855f655;
+            color: #d8b4fe;
+            font-size: 12px;
+            background: #a855f611;
+        }
+
+        /* REGRESAR */
+
+        .return-container {
+            text-align: center;
+            padding: 45px 8% 80px;
+        }
+
+        .return-button {
+            display: inline-block;
+            padding: 13px 25px;
+            border: 1px solid #a855f6;
+            border-radius: 25px;
+            color: #c084fc;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .return-button:hover {
+            color: white;
+            border-color: #d946ef;
+            box-shadow: 0 0 15px #a855f644;
+        }
+
+        .footer {
+            padding: 28px 8%;
+            text-align: center;
+            border-top: 1px solid #ffffff15;
+            color: #777187;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                padding: 20px 6%;
+            }
+
+            .hero {
+                padding: 65px 6% 45px;
+            }
+
+            .section {
+                padding: 50px 6%;
+            }
+
+            .hero-image {
+                height: 260px;
+            }
+
+            .gallery,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 230px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .page::before {
+                animation: none;
+            }
+
+            .info-card,
+            .gallery img {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- MENÚ -->
+    <nav class="navbar">
+
+        <a href="../../index.html" class="logo">
+            Y<span>&</span>K.
+        </a>
+
+        <a href="../../katherine.html#proyectos" class="back-link">
+            ← VOLVER AL PORTAFOLIO
+        </a>
+
+    </nav>
+
+
+    <!-- PRESENTACIÓN -->
+    <header class="hero">
+
+        <span class="label">PROYECTO WEB</span>
+
+        <h1>Impresionismo: Arte, Luz y Color</h1>
+
+        <p>
+            Sitio web educativo e interactivo dedicado al movimiento
+            artístico del Impresionismo, sus principales exponentes,
+            obras representativas y evolución a través del tiempo.
+        </p>
+
+        <img
+            src="../../assets/images/impresionismo.png"
+            alt="Vista principal del sitio web Impresionismo"
+            class="hero-image"
+        >
+
+    </header>
+
+
+    <!-- DESCRIPCIÓN -->
+    <section class="section">
+
+        <span class="section-label">01 / DESCRIPCIÓN GENERAL</span>
+
+        <h2 class="section-title">
+            Sobre el <span>proyecto.</span>
+        </h2>
+
+        <div class="description-box">
+
+            Impresionismo: Arte, Luz y Color es un proyecto web
+            desarrollado para presentar información sobre uno de
+            los movimientos artísticos más importantes de la historia.
+
+            <br><br>
+
+            El sitio reúne contenido educativo sobre sus orígenes,
+            características, artistas destacados y obras
+            representativas. Su diseño busca organizar la información
+            de manera visual y facilitar la exploración de los
+            diferentes temas relacionados con este movimiento.
+
+            <br><br>
+
+            Mediante imágenes, contenido informativo y una estructura
+            de navegación, el proyecto ofrece una experiencia digital
+            para conocer y comprender mejor el Impresionismo.
+
+        </div>
+
+    </section>
+
+
+    <!-- OBJETIVO -->
+    <section class="section">
+
+        <span class="section-label">02 / OBJETIVO</span>
+
+        <h2 class="section-title">
+            ¿Qué busca <span>lograr?</span>
+        </h2>
+
+        <div class="description-box">
+
+            El objetivo principal es crear un espacio digital
+            informativo que permita conocer el movimiento impresionista,
+            comprender sus características artísticas e identificar
+            a algunos de sus representantes más importantes.
+
+            <br><br>
+
+            También busca presentar la información de una forma
+            atractiva, organizada y accesible para los usuarios,
+            combinando recursos visuales con contenido educativo.
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTENIDO -->
+    <section class="section">
+
+        <span class="section-label">03 / CONTENIDO DEL SITIO</span>
+
+        <h2 class="section-title">
+            Secciones <span>principales.</span>
+        </h2>
+
+        <div class="info-grid">
+
+            <article class="info-card">
+                <h3>Origen del Impresionismo</h3>
+                <p>
+                    Presentación del contexto histórico y artístico
+                    en el que surgió este movimiento.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>Características artísticas</h3>
+                <p>
+                    Explicación de elementos como la luz, el color,
+                    las pinceladas y la representación de escenas
+                    cotidianas.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>Artistas destacados</h3>
+                <p>
+                    Información sobre algunos de los principales
+                    representantes del movimiento impresionista.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>Obras representativas</h3>
+                <p>
+                    Presentación visual de pinturas importantes
+                    relacionadas con el Impresionismo.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>Línea del tiempo</h3>
+                <p>
+                    Recorrido por acontecimientos y etapas
+                    importantes en la evolución del movimiento.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h3>Influencia actual</h3>
+                <p>
+                    Contenido sobre la importancia y el impacto
+                    del Impresionismo en el arte.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALERÍA -->
+    <section class="section">
+
+        <span class="section-label">04 / GALERÍA</span>
+
+        <h2 class="section-title">
+            Vistas del <span>proyecto.</span>
+        </h2>
+
+        <div class="gallery">
+
+            <figure>
+                <img
+                    src="../../assets/images/impresionismo-1.png"
+                    alt="Captura de la página principal"
+                    loading="lazy"
+                >
+                <figcaption>Página principal</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="../../assets/images/impresionismo-2.png"
+                    alt="Captura del contenido sobre el movimiento"
+                    loading="lazy"
+                >
+                <figcaption>Contenido informativo</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="../../assets/images/impresionismo-3.png"
+                    alt="Captura de la sección de artistas y obras"
+                    loading="lazy"
+                >
+                <figcaption>Artistas y obras</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="../../assets/images/impresionismo-4.png"
+                    alt="Captura de otras secciones del sitio"
+                    loading="lazy"
+                >
+                <figcaption>Exploración del sitio</figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECNOLOGÍAS -->
+    <section class="section">
+
+        <span class="section-label">05 / TECNOLOGÍAS</span>
+
+        <h2 class="section-title">
+            Herramientas <span>utilizadas.</span>
+        </h2>
+
+        <div class="technologies">
+
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGRESAR -->
+    <div class="return-container">
+
+        <a href="../../katherine.html#proyectos" class="return-button">
+            ← REGRESAR A MIS PROYECTOS
+        </a>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        KATHERINE XIMENA CERVANTES RAMÍREZ
+        · PORTAFOLIO PROFESIONAL 2026
+
+    </footer>
+
+</div>
+
+</body>
+</html>
