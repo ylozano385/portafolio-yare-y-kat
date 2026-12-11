@@ -111,7 +111,7 @@ Tecnologías y herramientas:
 
 **GitHub:**
 
-[Pegar aquí la URL del repositorio]
+(https://github.com/ylozano385/portafolio-yare-y-kat.git)
 
 ## Autoras
 
