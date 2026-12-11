@@ -105,13 +105,13 @@ Tecnologías y herramientas:
 
 **Sitio web publicado:**
 
-[Pegar aquí la URL del sitio publicado]
+https://ylozano385.github.io/portafolio-yare-y-kat/
 
 ## Repositorio
 
 **GitHub:**
 
-(https://github.com/ylozano385/portafolio-yare-y-kat.git)
+https://github.com/ylozano385/portafolio-yare-y-kat.git
 
 ## Autoras
 
